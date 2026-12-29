@@ -22,9 +22,9 @@ npm run preview
 
 O workflow em `.github/workflows/deploy.yml` compila e publica o site ao enviar alterações para `main`. Em **Settings → Pages**, selecione **GitHub Actions** como origem. O Astro calcula o `base` do projeto a partir do repositório informado pelo Actions, então CSS, imagens e links locais funcionam também em URLs com `/nome-do-repositorio/`.
 
-O domínio padrão de GitHub Pages vem do proprietário do repositório no Actions; em um repositório de projeto, o nome do repositório também define o `base` (`/<repo>/`). Para usar domínio próprio, adicione a variável de repositório `SITE_URL` com a origem oficial e `SITE_BASE` com `/`. Sem `SITE_URL`, o build local usa `http://localhost:4321` para os arquivos de desenvolvimento; o workflow do GitHub Actions deriva o domínio público do repositório e falha se não conseguir obter um host público.
+O domínio principal configurado é `https://madeirafilhoseguros.com.br`, com `SITE_BASE=/`. O build local usa esse domínio por padrão. No GitHub Actions, `SITE_URL` usa a variável de repositório `SITE_URL` quando definida e, caso contrário, usa esse domínio oficial. Para publicar no host padrão do GitHub Pages em subdiretório, defina `SITE_URL` com a origem `https://<owner>.github.io` e `SITE_BASE` com `/<repo>/`. O workflow bloqueia `localhost` em builds de publicação.
 
-Para testar localmente os URLs de produção, defina a origem oficial antes do build. No PowerShell:
+Para mudar a origem local temporariamente, defina `SITE_URL` antes de executar o build. No PowerShell:
 
 ```powershell
 $env:SITE_URL = Read-Host 'Informe a origem do domínio oficial'
