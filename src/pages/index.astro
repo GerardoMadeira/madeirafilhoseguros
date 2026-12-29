@@ -1,6 +1,7 @@
 ---
 import { business, differentials, emailHref, phoneHref, solutions, steps, whatsappUrl } from '../data/site';
 import SeoHead from '../components/SeoHead.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
 
 const quoteHref = whatsappUrl;
 const base = import.meta.env.BASE_URL;
@@ -54,7 +55,7 @@ const businessSchemaJson = JSON.stringify(businessSchema).replaceAll('<', '\\u00
       <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
       <nav id="primary-nav" class="nav" aria-label="Navegação principal">
         <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#seguros">Seguros</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a>
-        <a class="button button-gold nav-cta" href={quoteHref} target="_blank" rel="noopener noreferrer">Cotar Seguro Auto <span aria-hidden="true">↗</span></a>
+        <a class="button button-gold nav-cta" href={quoteHref} target="_blank" rel="noopener noreferrer">Cotar Seguro Auto <ArrowIcon /></a>
       </nav>
     </div>
   </header>
@@ -66,7 +67,7 @@ const businessSchemaJson = JSON.stringify(businessSchema).replaceAll('<', '\\u00
           <p class="eyebrow">MADEIRA FILHO SEGUROS · SEGURO AUTO</p>
           <h1>Proteção para o que <em>realmente importa.</em></h1>
           <p class="hero-lede">Encontre um seguro auto alinhado ao seu perfil e ao seu veículo, com orientação próxima da nossa equipe em São Paulo e em todo o Brasil.</p>
-          <div class="hero-actions"><a class="button button-gold" href={quoteHref} target="_blank" rel="noopener noreferrer">Faça sua cotação Auto <span aria-hidden="true">↗</span></a><a class="text-link" href="#seguros">Conheça as coberturas <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-actions"><a class="button button-gold" href={quoteHref} target="_blank" rel="noopener noreferrer">Faça sua cotação Auto <ArrowIcon /></a><a class="text-link" href="#seguros">Conheça as coberturas <ArrowIcon direction="down" /></a></div>
           <div class="hero-note"><span class="note-rule"></span><span>Orientação próxima na escolha do seu seguro.</span></div>
         </div>
         <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>08</span></div>
@@ -77,7 +78,7 @@ const businessSchemaJson = JSON.stringify(businessSchema).replaceAll('<', '\\u00
     <section class="about section-pad" id="sobre">
       <div class="wrap about-grid">
         <div class="about-visual reveal"><div class="about-photo" role="img" aria-label="Casa contemporânea cercada por jardim"></div><div class="image-caption"><span class="caption-line"></span><span>Proteção que acompanha a vida</span></div><span class="about-outline" aria-hidden="true"></span></div>
-        <div class="about-copy reveal"><p class="eyebrow">SOBRE A CORRETORA</p><h2>Mais do que seguros,<br /><em>relações de confiança.</em></h2><p>A Madeira Filho Seguros atua em São Paulo e atende clientes em diferentes regiões do Brasil. Aproximamos pessoas e empresas das soluções de proteção adequadas às suas necessidades, com orientação próxima desde a escolha do seguro até o acompanhamento da apólice.</p><a class="under-link" href={quoteHref} target="_blank" rel="noopener noreferrer">Converse com nossa equipe <span aria-hidden="true">↗</span></a></div>
+        <div class="about-copy reveal"><p class="eyebrow">SOBRE A CORRETORA</p><h2>Mais do que seguros,<br /><em>relações de confiança.</em></h2><p>A Madeira Filho Seguros atua em São Paulo e atende clientes em diferentes regiões do Brasil. Aproximamos pessoas e empresas das soluções de proteção adequadas às suas necessidades, com orientação próxima desde a escolha do seguro até o acompanhamento da apólice.</p><a class="under-link" href={quoteHref} target="_blank" rel="noopener noreferrer">Converse com nossa equipe <ArrowIcon /></a></div>
       </div>
     </section>
 
@@ -86,10 +87,10 @@ const businessSchemaJson = JSON.stringify(businessSchema).replaceAll('<', '\\u00
     <section class="solutions section-pad" id="seguros">
       <div class="wrap">
         <div class="section-heading reveal"><div><p class="eyebrow">DESTAQUE · SEGURO AUTO</p><h2>Mais confiança<br /><em>em cada trajeto.</em></h2></div><p class="section-intro">A gente ajuda você a comparar opções de proteção para o seu carro com clareza e atenção ao que importa no seu dia a dia.</p></div>
-        <article class="auto-feature reveal"><div class="auto-feature-copy"><span class="auto-feature-index">01 / SEGURO AUTO</span><h3>Proteção que acompanha<br />o seu jeito de dirigir.</h3><p>Conte com orientação para avaliar coberturas e encontrar alternativas adequadas ao seu perfil e veículo.</p><a href={quoteHref} target="_blank" rel="noopener noreferrer" class="button button-gold">Cotar meu seguro auto <span aria-hidden="true">↗</span></a></div><div class="auto-feature-photo" role="img" aria-label="Automóvel estacionado com segurança em uma rua arborizada"></div></article>
+        <article class="auto-feature reveal"><div class="auto-feature-copy"><span class="auto-feature-index">01 / SEGURO AUTO</span><h3>Proteção que acompanha<br />o seu jeito de dirigir.</h3><p>Conte com orientação para avaliar coberturas e encontrar alternativas adequadas ao seu perfil e veículo.</p><a href={quoteHref} target="_blank" rel="noopener noreferrer" class="button button-gold">Cotar meu seguro auto <ArrowIcon /></a></div><div class="auto-feature-photo" role="img" aria-label="Automóvel em movimento em uma estrada costeira"></div></article>
         <div class="other-solutions-heading"><p class="eyebrow">OUTRAS SOLUÇÕES</p><span>Conheça também outras categorias de proteção</span></div>
         <div class="solution-list">
-          {solutions.slice(1).map((solution) => <article class="solution-row reveal"><span class="solution-number">{solution.number}</span><h3>{solution.name}</h3><p>{solution.description}</p><a href={quoteHref} target="_blank" rel="noopener noreferrer" aria-label={`Conversar sobre ${solution.name}`} class="row-arrow">↗</a></article>)}
+          {solutions.slice(1).map((solution) => <article class="solution-row reveal"><span class="solution-number">{solution.number}</span><h3>{solution.name}</h3><p>{solution.description}</p><a href={quoteHref} target="_blank" rel="noopener noreferrer" aria-label={`Conversar sobre ${solution.name}`} class="row-arrow"><ArrowIcon /></a></article>)}
         </div>
         <p class="availability-note">A disponibilidade e as condições das coberturas dependem da análise de cada perfil e das opções vigentes.</p>
       </div>
@@ -97,7 +98,7 @@ const businessSchemaJson = JSON.stringify(businessSchema).replaceAll('<', '\\u00
 
     <section class="why section-pad" id="diferenciais">
       <div class="wrap"><div class="section-heading reveal"><div><p class="eyebrow">POR QUE MADEIRA FILHO</p><h2>Confiança em cada<br /><em>detalhe do caminho.</em></h2></div><p class="section-intro">Cuidado e clareza para ajudar você a tomar decisões com mais segurança.</p></div>
-        <div class="differential-grid">{differentials.map((item) => <article class="differential reveal"><span class="diff-number">{item.number}</span><div class="diff-icon" aria-hidden="true">{item.icon}</div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+        <div class="differential-grid">{differentials.map((item) => <article class="differential reveal"><span class="diff-number">{item.number}</span><div class="diff-icon" aria-hidden="true">{item.icon === 'arrow' ? <ArrowIcon /> : item.icon}</div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
       </div>
     </section>
 
@@ -105,17 +106,17 @@ const businessSchemaJson = JSON.stringify(businessSchema).replaceAll('<', '\\u00
       {steps.map((step) => <article class="step reveal"><span class="step-number">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}
     </div></div></section>
 
-    <section class="cta-band"><div class="wrap cta-inner reveal"><p class="eyebrow">VAMOS CONVERSAR?</p><h2>Vamos encontrar a proteção<br /><em>ideal para você?</em></h2><div class="cta-side"><p>Fale com nossa equipe e solicite uma cotação.</p><a class="button button-gold" href={quoteHref} target="_blank" rel="noopener noreferrer">Cotar Seguro Auto <span aria-hidden="true">↗</span></a></div><span class="cta-decoration" aria-hidden="true">MF</span></div></section>
+    <section class="cta-band"><div class="wrap cta-inner reveal"><p class="eyebrow">VAMOS CONVERSAR?</p><h2>Vamos encontrar a proteção<br /><em>ideal para você?</em></h2><div class="cta-side"><p>Fale com nossa equipe e solicite uma cotação.</p><a class="button button-gold" href={quoteHref} target="_blank" rel="noopener noreferrer">Cotar Seguro Auto <ArrowIcon /></a></div><span class="cta-decoration" aria-hidden="true">MF</span></div></section>
 
     <section class="contact section-pad" id="contato"><div class="wrap contact-grid"><div class="contact-copy reveal"><p class="eyebrow">CONTATO</p><h2>Vamos falar<br /><em>sobre seu carro.</em></h2><p>Conte o que você precisa proteger. Nossa equipe está pronta para conversar.</p><div class="contact-items">
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp <span>{business.phoneDisplay} ↗</span></a>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp <span>{business.phoneDisplay} <ArrowIcon /></span></a>
       <a href={phoneHref}>Telefone <span>{business.phoneDisplay}</span></a>
       <a href={emailHref}>E-mail <span>{business.email}</span></a>
       <div>Atendimento <span>{business.hours}</span></div>
       <div>Abrangência <span>{business.coverageLabel}</span></div>
-    </div></div><div class="contact-panel reveal"><span class="panel-mark" aria-hidden="true">“</span><p>Uma boa conversa é o primeiro passo para encontrar a proteção certa para o seu momento.</p><a class="under-link" href={quoteHref} target="_blank" rel="noopener noreferrer">Solicitar cotação <span aria-hidden="true">↗</span></a><div class="panel-lines" aria-hidden="true"></div></div></div></section>
+    </div></div><div class="contact-panel reveal"><span class="panel-mark" aria-hidden="true">“</span><p>Uma boa conversa é o primeiro passo para encontrar a proteção certa para o seu momento.</p><a class="under-link" href={quoteHref} target="_blank" rel="noopener noreferrer">Solicitar cotação <ArrowIcon /></a><div class="panel-lines" aria-hidden="true"></div></div></div></section>
   </main>
-  <footer class="footer"><div class="wrap"><div class="footer-main"><a class="brand footer-brand" href="#inicio" aria-label="Madeira Filho Seguros, início"><img class="brand-logo" src={`${base}${business.logoPath}`} alt="" /><span class="brand-mark" aria-hidden="true">M<span>F</span></span><span class="brand-copy"><strong>Madeira Filho</strong><small>Seguros</small></span></a><div class="footer-nav"><p class="eyebrow">NAVEGAÇÃO</p><a href="#sobre">Sobre nós</a><a href="#seguros">Seguros</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a></div><div class="footer-nav"><p class="eyebrow">FALE CONOSCO</p><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {business.phoneDisplay} ↗</a><a href={phoneHref}>{business.phoneDisplay}</a><a href={emailHref}>{business.email}</a><span>{business.hours}</span><span>{business.coverageLabel}</span></div><p class="footer-statement">Presença, orientação<br />e cuidado em cada<br />escolha de proteção.</p></div><div class="footer-bottom"><span>© {year} {business.name}. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
+  <footer class="footer"><div class="wrap"><div class="footer-main"><a class="brand footer-brand" href="#inicio" aria-label="Madeira Filho Seguros, início"><img class="brand-logo" src={`${base}${business.logoPath}`} alt="" /><span class="brand-mark" aria-hidden="true">M<span>F</span></span><span class="brand-copy"><strong>Madeira Filho</strong><small>Seguros</small></span></a><div class="footer-nav"><p class="eyebrow">NAVEGAÇÃO</p><a href="#sobre">Sobre nós</a><a href="#seguros">Seguros</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a></div><div class="footer-nav"><p class="eyebrow">FALE CONOSCO</p><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {business.phoneDisplay} <ArrowIcon /></a><a href={phoneHref}>{business.phoneDisplay}</a><a href={emailHref}>{business.email}</a><span>{business.hours}</span><span>{business.coverageLabel}</span></div><p class="footer-statement">Presença, orientação<br />e cuidado em cada<br />escolha de proteção.</p></div><div class="footer-bottom"><span>© {year} {business.name}. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo <ArrowIcon direction="up" /></a></div></div></footer>
   <script>import '../scripts/site.js';</script>
 </body>
 </html>

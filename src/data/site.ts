@@ -30,7 +30,7 @@ export const differentials = [
   { number: '01', icon: '◌', title: 'Atendimento próximo', description: 'Uma conversa atenta para entender o que você precisa.' },
   { number: '02', icon: '⌁', title: 'Orientação clara', description: 'Apoio para compreender coberturas e opções disponíveis.' },
   { number: '03', icon: '◇', title: 'Soluções adequadas', description: 'Busca por alternativas alinhadas ao seu perfil.' },
-  { number: '04', icon: '↗', title: 'Acompanhamento', description: 'Suporte ao longo da vigência e na renovação.' },
+  { number: '04', icon: 'arrow', title: 'Acompanhamento', description: 'Suporte ao longo da vigência e na renovação.' },
 ];
 
 export const steps = [
