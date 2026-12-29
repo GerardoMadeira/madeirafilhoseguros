@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+}
+
+import { business } from '../data/site';
+
+const { title, description, path = '', image = 'images/auto-protection.png' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site;
+const publicSite = site && !['localhost', '127.0.0.1'].includes(site.hostname) ? site : undefined;
+const pageUrl = publicSite ? new URL(`${base}${path.replace(/^\//, '')}`, publicSite).href : undefined;
+const imageUrl = publicSite ? new URL(`${base}${image.replace(/^\//, '')}`, publicSite).href : undefined;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+{pageUrl && <link rel="canonical" href={pageUrl} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{pageUrl && <meta property="og:url" content={pageUrl} />}
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+{imageUrl && <meta property="og:image:alt" content="Automóvel em uma rua arborizada" />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}
